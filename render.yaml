@@ -1,4 +1,4 @@
-# Render Blueprint for the Django API. The React app deploys separately on Vercel.
+﻿# Render Blueprint for the Django API. The React app deploys separately on Vercel.
 services:
   - type: web
     name: truck-routing-api
@@ -17,5 +17,6 @@ services:
         value: truck-routing-api.onrender.com
       - key: CORS_ALLOWED_ORIGINS
         value: https://YOUR-APP.vercel.app
-      - key: HERE_API_KEY
+      - key: TOMTOM_API_KEY
         sync: false
+
