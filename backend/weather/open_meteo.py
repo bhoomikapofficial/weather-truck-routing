@@ -24,7 +24,7 @@ FREE_URL = "https://api.open-meteo.com/v1/forecast"
 PAID_URL = "https://customer-api.open-meteo.com/v1/forecast"
 HOURLY = "wind_speed_10m,wind_gusts_10m,rain,snowfall"
 CHUNK_SIZE = 40
-MAX_WORKERS = 4
+MAX_WORKERS = 1
 TIMEOUT = (5, 25)
 CACHE_SECONDS = 20 * 60
 
