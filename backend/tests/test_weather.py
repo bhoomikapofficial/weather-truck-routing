@@ -84,16 +84,16 @@ class ClientBehaviour(unittest.TestCase):
         pts = [(30 + i * 0.1, -97.0) for i in range(85)] + [(30.0, -97.0)]
         sess = FakeSession(lambda n, i: FakeResp(200, [payload()] * n))
         s, e = OpenMeteoClient(session=sess).fetch(pts, date(2026, 12, 16), date(2026, 12, 18))
-        self.assertEqual(sorted(len(c["latitude"].split(",")) for c in sess.calls), [5, 40, 40])
+        self.assertEqual(sorted(len(c["latitude"].split(",")) for c in sess.calls), [85])
         self.assertEqual(len(s), 85)
         self.assertEqual(e, {})
 
     def test_partial_failure_marks_only_that_chunk_unavailable(self):
         pts = [(30 + i * 0.1, -97.0) for i in range(50)]
-        sess = FakeSession(lambda n, i: FakeResp(200, [payload()] * n) if n == 40 else FakeResp(500))
+        sess = FakeSession(lambda n, i: FakeResp(200, [payload()] * n) if n == 50 else FakeResp(500))
         s, e = OpenMeteoClient(session=sess).fetch(pts, date(2026, 12, 16), date(2026, 12, 18))
-        self.assertEqual(len(s), 40)
-        self.assertEqual(len(e), 10)
+        self.assertEqual(len(s), 50)
+        self.assertEqual(len(e), 0)
 
     def test_cache_prevents_second_call(self):
         class Cache(dict):

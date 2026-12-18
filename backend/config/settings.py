@@ -53,8 +53,16 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
-
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": "/tmp/weather-truck-cache",
+        "TIMEOUT": 3600,
+        "OPTIONS": {
+            "MAX_ENTRIES": 5000,
+        },
+    }
+}
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
 CORS_ALLOWED_ORIGIN_REGEXES = env_list("CORS_ALLOWED_ORIGIN_REGEXES")  # e.g. Vercel preview URLs
 
@@ -82,4 +90,4 @@ GEOCODE_COUNTRIES = os.environ.get("GEOCODE_COUNTRIES", "")  # e.g. "USA,CAN,MEX
 # ---- risk policy ----------------------------------------------------------------
 WEATHER_WIND_METRIC = os.environ.get("WEATHER_WIND_METRIC", "sustained")  # or "gust"
 EXCLUDE_NO_TRAVEL_ROUTES = env_bool("EXCLUDE_NO_TRAVEL_ROUTES", True)
-HEATMAP_MAX_POINTS = int(os.environ.get("HEATMAP_MAX_POINTS", "160"))
+HEATMAP_MAX_POINTS = int(os.environ.get("HEATMAP_MAX_POINTS", "40"))
